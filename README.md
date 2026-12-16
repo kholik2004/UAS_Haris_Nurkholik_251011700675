@@ -19,4 +19,4 @@ Aplikasi informasi jadwal kereta api dan panel admin untuk mengelola data perjal
 
 ## Deployment
 
-Aplikasi ini dideploy dari repository GitHub ke Wasmer. Jalankan migrasi database production dengan `php artisan migrate --force`.
+Aplikasi ini dideploy dari repository GitHub ke Wasmer dengan database MySQL terkelola. Perintah startup menjalankan migrasi production menggunakan `php artisan migrate --force` sebelum server web dimulai.
