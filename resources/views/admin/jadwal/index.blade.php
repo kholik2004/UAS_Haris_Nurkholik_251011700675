@@ -1,0 +1,10 @@
+@extends('layouts.app')
+@section('title', 'Kelola Jadwal')
+@section('content')
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4"><div><div class="text-uppercase small fw-bold text-primary">Panel administrasi</div><h1 class="h2 fw-bold mb-1">Data Jadwal Kereta</h1><p class="text-secondary mb-0">Kelola informasi perjalanan kereta api.</p></div><div class="d-flex gap-2"><a class="btn btn-outline-primary" href="{{ route('admin.jadwal.pdf') }}">Download PDF</a><a class="btn btn-primary" href="{{ route('admin.jadwal.create') }}">+ Tambah Jadwal</a></div></div>
+<div class="card p-3 p-lg-4"><form method="GET" class="mb-3 d-flex gap-2"><input class="form-control" name="cari" value="{{ $cari }}" placeholder="Cari kereta atau stasiun"><button class="btn btn-outline-primary">Cari</button>@if($cari)<a class="btn btn-light" href="{{ route('admin.jadwal.index') }}">Reset</a>@endif</form>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>ID Jadwal</th><th>Gambar</th><th>Nama Kereta</th><th>Stasiun Awal</th><th>Stasiun Tujuan</th><th>Berangkat</th><th>Tiba</th><th class="text-end">Aksi</th></tr></thead><tbody>
+@forelse($jadwals as $jadwal)<tr><td>{{ $jadwal->id_jadwal }}</td><td><img class="train-thumb" src="{{ asset('uploads/'.$jadwal->gambar) }}" alt="Kereta {{ $jadwal->nama_kereta }}"></td><td class="fw-semibold">{{ $jadwal->nama_kereta }}</td><td>{{ $jadwal->stasiun_awal }}</td><td>{{ $jadwal->stasiun_tujuan }}</td><td>{{ substr($jadwal->waktu_keberangkatan,0,5) }}</td><td>{{ substr($jadwal->waktu_kedatangan,0,5) }}</td><td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{{ route('admin.jadwal.edit',$jadwal) }}">Edit</a><form class="d-inline" method="POST" action="{{ route('admin.jadwal.destroy',$jadwal) }}" onsubmit="return confirm('Hapus jadwal ini?')">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Hapus</button></form></td></tr>
+@empty<tr><td colspan="8" class="text-center py-5 text-secondary">Belum ada data jadwal.</td></tr>@endforelse
+</tbody></table></div>{{ $jadwals->links() }}</div>
+@endsection
