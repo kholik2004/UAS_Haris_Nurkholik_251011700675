@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
         JadwalKereta::updateOrCreate(
             ['nama_kereta' => 'Whoosh'],
             [
-                'gambar' => 'gambar-kereta/argo-bromo.svg',
+                'gambar' => 'gambar-kereta/whoosh.jpg',
                 'stasiun_awal' => 'Halim, Jakarta',
                 'stasiun_tujuan' => 'Tegalluar, Bandung',
                 'waktu_keberangkatan' => '07:00',

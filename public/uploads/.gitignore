@@ -6,3 +6,5 @@ gambar-kereta/*
 !gambar-kereta/taksaka.svg
 !gambar-kereta/lodaya.svg
 !gambar-kereta/gajayana.svg
+!gambar-kereta/*.jpg
+!gambar-kereta/*.png
